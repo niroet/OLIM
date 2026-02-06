@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import type { AllProgress, ModuleStep } from "../data/types";
+import { modules } from "../data/modules";
 
 const STORAGE_KEY = "olim-progress";
 
@@ -13,7 +14,11 @@ function loadProgress(): AllProgress {
 }
 
 function saveProgress(progress: AllProgress) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch {
+    // localStorage full or unavailable — silently ignore
+  }
 }
 
 export function useProgress() {
@@ -30,9 +35,13 @@ export function useProgress() {
         ? mod.completedSteps
         : [...mod.completedSteps, step];
       const completed = steps.includes("complete");
+      const completedAt =
+        completed && !mod.completedAt
+          ? new Date().toISOString()
+          : mod.completedAt;
       const next = {
         ...prev,
-        [moduleId]: { ...mod, completedSteps: steps, completed },
+        [moduleId]: { ...mod, completedSteps: steps, completed, completedAt },
       };
       saveProgress(next);
       return next;
@@ -66,12 +75,19 @@ export function useProgress() {
   }, []);
 
   const resetProgress = useCallback(() => {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      /* ignore */
+    }
     setProgress({});
   }, []);
 
-  const completedCount = Object.values(progress).filter(
-    (p) => p.completed,
+  const availableIds = new Set(
+    modules.filter((m) => m.available).map((m) => m.id),
+  );
+  const completedCount = Object.entries(progress).filter(
+    ([id, p]) => availableIds.has(id) && p.completed,
   ).length;
 
   return {

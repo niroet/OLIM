@@ -1,21 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-    --color-teal-50: #f0fdfa;
-    --color-teal-100: #ccfbf1;
-    --color-teal-200: #99f6e4;
-    --color-teal-300: #5eead4;
-    --color-teal-400: #2dd4bf;
-    --color-teal-500: #14b8a6;
-    --color-teal-600: #0d9488;
-    --color-teal-700: #0f766e;
-    --color-teal-800: #115e59;
-    --color-teal-900: #134e4a;
-    --color-warm-50: #fffbeb;
-    --color-warm-100: #fef3c7;
-    --color-warm-400: #fbbf24;
-    --color-warm-500: #f59e0b;
+    /* INVG-inspired brand palette */
+    --color-brand-900: #002b52;
+    --color-brand-800: #003874;
+    --color-brand-700: #004a8f;
+    --color-brand-600: #005ead;
+    --color-brand-500: #007cb5;
+    --color-brand-400: #0094d4;
+    --color-brand-300: #4db8e0;
+    --color-brand-200: #99d6f0;
+    --color-brand-100: #cce9f7;
+    --color-brand-50: #e8f4fb;
+
+    /* Stadt Ingolstadt accent */
+    --color-accent-700: #003e59;
+    --color-accent-600: #005577;
+    --color-accent-500: #396181;
+
+    /* INVG green for CTA / success */
+    --color-cta-600: #5ba800;
+    --color-cta-500: #6ac000;
+    --color-cta-400: #8cd440;
+    --color-cta-300: #b0e27a;
+    --color-cta-200: #d4f0b0;
+    --color-cta-50: #f0f9e6;
+
+    /* Warm accent for warnings / highlights */
     --color-warm-600: #d97706;
+    --color-warm-500: #f59e0b;
+    --color-warm-100: #fef3c7;
+    --color-warm-50: #fffbeb;
+
+    /* Feedback colors */
+    --color-success-600: #059669;
+    --color-success-100: #d1fae5;
+    --color-error-700: #b91c1c;
+    --color-error-600: #dc2626;
+    --color-error-100: #fee2e2;
+    --color-error-50: #fef2f2;
 }
 
 body {
@@ -27,4 +50,27 @@ body {
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus visible ring for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Print styles for certificate */
+@media print {
+    body {
+        background: white !important;
+    }
+    header,
+    button,
+    footer {
+        display: none !important;
+    }
+    .certificate-card {
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+    }
 }

@@ -6,7 +6,7 @@ export const modules: Module[] = [
     title: "Depression",
     subtitle: "Was Betroffene erleben und wie Sie helfen können",
     icon: "🌧️",
-    color: "from-blue-500 to-blue-700",
+    color: { from: "#003874", to: "#007CB5" },
     available: true,
     overview: {
       description:
@@ -127,7 +127,7 @@ export const modules: Module[] = [
     title: "Angststörungen",
     subtitle: "Wenn Angst den Alltag bestimmt",
     icon: "💨",
-    color: "from-amber-500 to-orange-600",
+    color: { from: "#005577", to: "#0094D4" },
     available: true,
     overview: {
       description:
@@ -248,7 +248,7 @@ export const modules: Module[] = [
     title: "Alkoholabhängigkeit",
     subtitle: "Sucht verstehen statt verurteilen",
     icon: "🔄",
-    color: "from-purple-500 to-purple-700",
+    color: { from: "#003E59", to: "#396181" },
     available: true,
     overview: {
       description:
@@ -271,7 +271,7 @@ export const modules: Module[] = [
       quote:
         '„Ich war Busfahrer. 15 Jahre lang. Dann hat die Abhängigkeit meinen Beruf, meine Familie, fast alles genommen. Heute bin ich seit 4 Jahren trocken. Wenn ich früher in Bussen Menschen gesehen habe, die offensichtlich getrunken hatten, habe ich gedacht: \u201ESo werde ich nie.\u2018 Ich lag falsch."',
       context:
-        'Thomas engagiert sich heute in einer Suchthilfeeinrichtung und spricht offen über seinen Weg. Er betont: „Genesung ist möglich, aber sie braucht Unterstützung — kein Urteil."',
+        'Thomas engagiert sich heute in einer Suchthilfeeinrichtung und spricht offen über seinen Weg. Er betont: „Genesung ist möglich, aber sie braucht Unterstützung \u2014 kein Urteil."',
     },
     scenario: [
       {
@@ -360,17 +360,16 @@ export const modules: Module[] = [
         ],
         correctIndex: 1,
         explanation:
-          "Etwa 3 % der Erwachsenen in Deutschland gelten als alkoholabhängig. Zusätzlich trinken 10–12 % in riskantem Ausmaß. Abhängigkeit zieht sich durch alle sozialen Schichten.",
+          "Etwa 3 % der Erwachsenen in Deutschland gelten als alkoholabhängig. Zusätzlich trinken 10\u201312 % in riskantem Ausmaß. Abhängigkeit zieht sich durch alle sozialen Schichten.",
       },
     ],
   },
-  // Placeholder modules (coming soon)
   {
     id: "schizophrenie",
     title: "Schizophrenie",
     subtitle: "Realität anders erleben",
     icon: "🔮",
-    color: "from-indigo-500 to-indigo-700",
+    color: { from: "#4338ca", to: "#6366f1" },
     available: false,
     overview: {
       description: "",
@@ -387,7 +386,7 @@ export const modules: Module[] = [
     title: "Posttraumatische Belastungsstörung",
     subtitle: "Wenn Erlebnisse nicht loslassen",
     icon: "⚡",
-    color: "from-red-500 to-red-700",
+    color: { from: "#b91c1c", to: "#ef4444" },
     available: false,
     overview: {
       description: "",
@@ -404,7 +403,7 @@ export const modules: Module[] = [
     title: "Bipolare Störung",
     subtitle: "Zwischen Extremen leben",
     icon: "🔀",
-    color: "from-cyan-500 to-cyan-700",
+    color: { from: "#0e7490", to: "#06b6d4" },
     available: false,
     overview: {
       description: "",
@@ -421,7 +420,7 @@ export const modules: Module[] = [
     title: "ADHS im Erwachsenenalter",
     subtitle: "Mehr als nur Unaufmerksamkeit",
     icon: "🎯",
-    color: "from-yellow-500 to-yellow-700",
+    color: { from: "#a16207", to: "#eab308" },
     available: false,
     overview: {
       description: "",
@@ -438,7 +437,7 @@ export const modules: Module[] = [
     title: "Essstörungen",
     subtitle: "Wenn Essen zum Kampf wird",
     icon: "🍂",
-    color: "from-rose-500 to-rose-700",
+    color: { from: "#be123c", to: "#f43f5e" },
     available: false,
     overview: {
       description: "",
@@ -455,7 +454,7 @@ export const modules: Module[] = [
     title: "Soziale Phobie",
     subtitle: "Die Angst vor den Blicken anderer",
     icon: "👥",
-    color: "from-teal-500 to-teal-700",
+    color: { from: "#0f766e", to: "#14b8a6" },
     available: false,
     overview: {
       description: "",
@@ -472,7 +471,7 @@ export const modules: Module[] = [
     title: "Zwangsstörung",
     subtitle: "Gefangen in Gedanken und Ritualen",
     icon: "🔁",
-    color: "from-emerald-500 to-emerald-700",
+    color: { from: "#047857", to: "#10b981" },
     available: false,
     overview: {
       description: "",
@@ -489,7 +488,7 @@ export const modules: Module[] = [
     title: "Borderline-Persönlichkeitsstörung",
     subtitle: "Intensive Emotionen verstehen",
     icon: "🌊",
-    color: "from-fuchsia-500 to-fuchsia-700",
+    color: { from: "#a21caf", to: "#d946ef" },
     available: false,
     overview: {
       description: "",
